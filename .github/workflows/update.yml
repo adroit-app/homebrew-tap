@@ -1,7 +1,10 @@
 name: Update
 
-# adroit-app/Adroit's release workflow dispatches here once a release's disk
-# image is attached; a run by hand takes the same two values.
+# The release workflows of adroit-app/Adroit and adroit-app/adroit-desktop-client
+# dispatch here once a release's disk image is attached; a run by hand takes
+# the same values. A dispatch that names the repository its disk image is
+# released from, and where the app carries the `adroit` command, moves the
+# cask there; one that names neither leaves both as they are.
 on:
   repository_dispatch:
     types: [update]
@@ -15,6 +18,14 @@ on:
         description: The SHA-256 of Adroit_<version>_aarch64.dmg
         required: true
         type: string
+      repository:
+        description: The repository the disk image is released from (e.g. adroit-app/adroit-desktop-client); empty keeps the cask's
+        required: false
+        type: string
+      binary:
+        description: Where Adroit.app carries the `adroit` command (e.g. Contents/Resources/bin/adroit); empty keeps the cask's
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -27,6 +38,8 @@ jobs:
     env:
       VERSION: ${{ github.event.inputs.version || github.event.client_payload.version }}
       SHA256: ${{ github.event.inputs.sha256 || github.event.client_payload.sha256 }}
+      REPOSITORY: ${{ github.event.inputs.repository || github.event.client_payload.repository }}
+      BINARY: ${{ github.event.inputs.binary || github.event.client_payload.binary }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Update the cask
@@ -34,7 +47,16 @@ jobs:
           VERSION="${VERSION#v}"
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::not a version: $VERSION"; exit 1; }
           [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::not a SHA-256: $SHA256"; exit 1; }
+          [[ -z "$REPOSITORY" || "$REPOSITORY" =~ ^adroit-app/[A-Za-z0-9._-]+$ ]] || { echo "::error::not an adroit-app repository: $REPOSITORY"; exit 1; }
+          [[ -z "$BINARY" || "$BINARY" =~ ^Contents/[A-Za-z0-9._/-]+$ ]] || { echo "::error::not a path inside the app: $BINARY"; exit 1; }
+          export VERSION
           perl -i -pe 's/^  version "[^"]*"/  version "$ENV{VERSION}"/; s/^  sha256 "[0-9a-f]{64}"/  sha256 "$ENV{SHA256}"/' Casks/adroit.rb
+          if [ -n "$REPOSITORY" ]; then
+            perl -i -pe 's{https://github\.com/adroit-app/[A-Za-z0-9._-]+(/releases/download/|"$)}{https://github.com/$ENV{REPOSITORY}$1}' Casks/adroit.rb
+          fi
+          if [ -n "$BINARY" ]; then
+            perl -i -pe 's{^  binary "#\{appdir\}/Adroit\.app/[^"]*"}{  binary "#\{appdir\}/Adroit.app/$ENV{BINARY}"}' Casks/adroit.rb
+          fi
           git diff
       - name: Commit and push
         run: |
