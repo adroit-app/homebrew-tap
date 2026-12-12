@@ -1,7 +1,7 @@
 class AcpAdapter < Formula
   desc "Make coding agents speak the Agent Client Protocol"
   homepage "https://github.com/adroit-app/acp-adapter"
-  version "0.14.0"
+  version "0.15.0"
   license "MIT"
 
   # The release attaches the program prebuilt for each target;
@@ -10,17 +10,17 @@ class AcpAdapter < Formula
     depends_on arch: :arm64
 
     url "https://github.com/adroit-app/acp-adapter/releases/download/v#{version}/acp-adapter-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "cbeeab463171346fcb72d1372b3afe0738c5bb04757f94536e14771ecef026ac"
+    sha256 "98e0d429b27809de0dcb72cd3588a89d7234bde040625f25191c68e0244fc3a6"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/adroit-app/acp-adapter/releases/download/v#{version}/acp-adapter-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7a5ae46431e21a227e7c6736052669a96882aaceb462757482acd2a4c6f0fbc4"
+      sha256 "70b115cc6436ab7fcab4b45136630b700b2e87b6422bf3e187047748bc32895c"
     end
     on_arm do
       url "https://github.com/adroit-app/acp-adapter/releases/download/v#{version}/acp-adapter-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c2e0c4c88d77c31da8b13a7be8a07a381454855330cd84fbd4a5bede7a4271d2"
+      sha256 "712cbb3469c4ad2f910d1f44c197ae0f82ab60ac6c79f5987445384bdf5eab56"
     end
   end
 
