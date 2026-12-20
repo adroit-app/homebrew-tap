@@ -4,7 +4,7 @@ cask "adroit" do
 
   url "https://github.com/adroit-app/Adroit/releases/download/v#{version}/Adroit_#{version}_aarch64.dmg"
   name "Adroit"
-  desc "Agent Workspace for people who live in Vim"
+  desc "Drive any coding agent, from the desktop, a browser or an iPhone"
   homepage "https://github.com/adroit-app/Adroit"
 
   depends_on arch: :arm64
