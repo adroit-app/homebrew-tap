@@ -1,6 +1,6 @@
 cask "adroit" do
-  version "0.19.0"
-  sha256 "a9cc733b9b4decd07244358343c76ecf515425313bfd8e0d33e42ccd966e8ebd"
+  version "0.19.1"
+  sha256 "e1c2c41596d7e47c99243b9cc2f3a02801d918ad69b972d735d86a86ef009869"
 
   url "https://github.com/adroit-app/Adroit/releases/download/v#{version}/Adroit_#{version}_aarch64.dmg"
   name "Adroit"
