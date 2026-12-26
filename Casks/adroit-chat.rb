@@ -1,6 +1,6 @@
 cask "adroit-chat" do
-  version "0.25.0"
-  sha256 "c6f18937969ce522c87b5f125460a45a18d0d3f4cdd57f8af91561f553516fde"
+  version "0.26.0"
+  sha256 "4558ed852cbf278b41f403c2dd6e8240cfabc146ae1bebe6266545e4c20b9c8b"
 
   url "https://github.com/adroit-app/adroit-chat/releases/download/v#{version}/adroit-chat_#{version}_aarch64.dmg"
   name "Adroit Chat"
